@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const API_BASE = window.location.origin;
+  const API_BASE = "https://mental-health-score-predictor-sk4n.onrender.com";
 
   const form = document.getElementById("predict-form");
   const submitBtn = document.getElementById("submit-btn");

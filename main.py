@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel, Field
 from typing import Literal
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, PlainTextResponse
 
 BASE_DIR = Path(__file__).resolve().parent
 model = joblib.load(BASE_DIR / 'Mental_Health_Model.pkl')
@@ -47,8 +47,13 @@ class PredictionResponse(BaseModel):
 
 
 
-@app.get('/')
+@app.get('/', response_class=PlainTextResponse)
 def greet():
+    return 'Hi, Manu is Here'
+
+
+@app.get('/app', include_in_schema=False)
+def frontend():
     return FileResponse(BASE_DIR / 'index.html')
 
 
