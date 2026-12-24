@@ -1,8 +1,6 @@
 (() => {
   "use strict";
 
-  const API_BASE = "https://mental-health-score-predictor-sk4n.onrender.com";
-
   const form = document.getElementById("predict-form");
   const submitBtn = document.getElementById("submit-btn");
   const resetBtn = document.getElementById("reset-btn");
@@ -245,7 +243,7 @@
     showState("loading");
 
     try {
-      const res = await fetch(`${API_BASE}/predict`, {
+      const res = await fetch("/predict", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -281,7 +279,7 @@
     } catch (err) {
       renderError(
         "Can't reach the server",
-        `Couldn't connect to ${API_BASE}. Make sure the backend is running (uvicorn main:app --port 2200 --reload) and reachable from this page.`
+        "Couldn't connect to the prediction API. Check your connection and try again."
       );
     } finally {
       setSubmitting(false);
