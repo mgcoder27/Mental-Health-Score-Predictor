@@ -47,14 +47,15 @@ class PredictionResponse(BaseModel):
 
 
 
-@app.get('/', response_class=PlainTextResponse)
-def greet():
-    return 'Hi, Manu is Here'
-
-
+@app.get('/')
 @app.get('/app', include_in_schema=False)
 def frontend():
     return FileResponse(BASE_DIR / 'index.html')
+
+
+@app.get('/greet', response_class=PlainTextResponse, include_in_schema=False)
+def greet():
+    return 'Hi, Manu is Here'
 
 
 @app.get('/style.css', include_in_schema=False)
